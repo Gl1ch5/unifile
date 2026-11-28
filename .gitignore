@@ -1,0 +1,8 @@
+/target
+**/*.rs.bk
+*.pdb
+*.log
+.DS_Store
+Thumbs.db
+assets/mono_preview.png
+UniFile-*.zip

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniFile</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar" id="topbar">
+      <div class="tabs-strip" id="tabs-strip"></div>
+      <div class="topbar-actions">
+        <button class="btn" id="btn-open" title="Открыть файл (Ctrl+O)">Открыть</button>
+        <button class="btn btn-icon" id="btn-settings" title="Настройки и интеграция">Настройки</button>
+      </div>
+    </header>
+
+    <div class="filebar hidden" id="filebar">
+      <div class="filebar-meta">
+        <span class="file-name" id="file-name"></span>
+        <span class="file-meta-text" id="file-meta"></span>
+      </div>
+      <div class="filebar-actions">
+        <div class="segmented hidden" id="mode-switch">
+          <button class="seg-btn active" data-mode="preview">Просмотр</button>
+          <button class="seg-btn" data-mode="edit">Редактор</button>
+        </div>
+        <button class="btn hidden" id="btn-save" title="Сохранить (Ctrl+S)">Сохранить</button>
+        <button class="btn hidden" id="btn-print" title="Печать или PDF">Печать / PDF</button>
+        <div class="dropdown-wrap">
+          <button class="btn btn-primary" id="btn-convert">Конвертировать</button>
+          <div class="menu hidden" id="convert-menu"></div>
+        </div>
+        <button class="btn" id="btn-reveal" title="Показать в Проводнике">В папке</button>
+      </div>
+    </div>
+
+    <div class="quicklook-bar hidden" id="quicklook-bar">
+      <div class="filebar-meta">
+        <span class="file-name" id="ql-name"></span>
+        <span class="file-meta-text" id="ql-meta"></span>
+      </div>
+      <span class="ql-hint">Отпустите Пробел, чтобы скрыть</span>
+    </div>
+
+    <main class="workspace" id="workspace">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-card">
+          <div class="empty-title">Перетащите файл или выберите на диске</div>
+          <div class="empty-formats">Документы, таблицы, PDF, Markdown, код, фото, видео, музыка, архивы</div>
+          <div class="empty-actions">
+            <button class="btn btn-primary" id="btn-empty-open">Выбрать файл</button>
+            <button class="btn" id="btn-empty-folder">Выбрать папку</button>
+          </div>
+          <div class="empty-hints">
+            <span>Ctrl+O открыть</span>
+            <span>Ctrl+S сохранить</span>
+            <span>Пробел в Проводнике для предпросмотра</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewer hidden" id="viewer"></div>
+    </main>
+
+    <div class="drop-overlay hidden" id="drop-overlay">
+      <div class="drop-box">Отпустите файл, чтобы открыть</div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settings-modal">
+      <div class="modal">
+        <div class="modal-head">
+          <span>Настройки</span>
+          <button class="btn btn-sm" id="btn-close-settings">Закрыть</button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Контекстное меню Windows</div>
+              <div class="setting-desc">Пункт UniFile с конвертацией в MP3, MP4, PNG, JPG, WebP, TXT, ZIP</div>
+            </div>
+            <button class="btn" id="btn-toggle-menu">Включить</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Предпросмотр по Пробелу в Проводнике</div>
+              <div class="setting-desc">Зажмите Пробел на выделенном файле в Проводнике для быстрого просмотра</div>
+            </div>
+            <button class="btn" id="btn-toggle-quicklook">Включено</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Автозапуск при старте Windows</div>
+              <div class="setting-desc">Запуск фоном в трее, чтобы Пробел и меню работали сразу</div>
+            </div>
+            <button class="btn" id="btn-toggle-autostart">Включить</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Добавить в PATH</div>
+              <div class="setting-desc">Вызов unifile из любой папки и терминала</div>
+            </div>
+            <button class="btn" id="btn-toggle-path">Добавить</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Тема оформления</div>
+              <div class="setting-desc">Светлая, тёмная или системная Windows 11</div>
+            </div>
+            <select class="select" id="theme-select">
+              <option value="system">Системная</option>
+              <option value="dark">Тёмная</option>
+              <option value="light">Светлая</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">FFmpeg (видео и аудио)</div>
+              <div class="setting-desc" id="ffmpeg-status">Проверка...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="inner-ql-modal">
+      <div class="inner-ql-card">
+        <div class="modal-head">
+          <span id="inner-ql-title">Предпросмотр</span>
+          <button class="btn btn-sm" id="btn-close-inner-ql">Закрыть</button>
+        </div>
+        <div class="inner-ql-body" id="inner-ql-body"></div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
